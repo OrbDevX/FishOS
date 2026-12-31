@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf8f7">
+  <title>Welcome to FishOS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #153b46;
+      background: #eaf8f7;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 32px 20px;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(123, 221, 209, .36), transparent 32%),
+        radial-gradient(ellipse at 88% 82%, rgba(125, 186, 228, .28), transparent 34%),
+        #eaf8f7;
+    }
+
+    .card {
+      width: min(100%, 510px);
+      padding: 42px 48px 36px;
+      text-align: center;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 30px;
+      box-shadow: 0 28px 80px rgba(27, 84, 94, .13), 0 4px 14px rgba(27, 84, 94, .05);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #287a79;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      color: white;
+      background: #318f89;
+      border-radius: 9px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    .fish-art {
+      width: 218px;
+      height: 166px;
+      margin: 23px auto 9px;
+      animation: bob 4s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      color: #163e49;
+      font-size: clamp(30px, 7vw, 39px);
+      letter-spacing: -.045em;
+      line-height: 1.12;
+    }
+
+    .intro {
+      max-width: 340px;
+      margin: 14px auto 26px;
+      color: #66818a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .download {
+      display: flex;
+      min-height: 62px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 15px 22px;
+      color: #fff;
+      background: linear-gradient(135deg, #268f87, #2376a4);
+      border: 0;
+      border-radius: 16px;
+      box-shadow: 0 10px 22px rgba(39, 130, 143, .24);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(39, 130, 143, .3);
+      filter: saturate(1.12);
+    }
+
+    .download:focus-visible {
+      outline: 3px solid #163e49;
+      outline-offset: 4px;
+    }
+
+    .download svg { flex: 0 0 auto; }
+
+    .file-note {
+      margin: 14px 0 0;
+      color: #8aa0a6;
+      font-size: 12px;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 27px 0 18px;
+      background: #e8f0f0;
+    }
+
+    .footer {
+      color: #92a7ac;
+      font-size: 12px;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 34px 24px 28px; border-radius: 24px; }
+      .fish-art { width: 192px; height: 146px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">f</span> FishOS</div>
+
+    <svg class="fish-art" viewBox="0 0 240 180" role="img" aria-labelledby="fish-title">
+      <title id="fish-title">A cheerful fish swimming</title>
+      <defs>
+        <linearGradient id="fish-body" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#70d9c5"/>
+          <stop offset="1" stop-color="#3598a6"/>
+        </linearGradient>
+        <linearGradient id="fish-fin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffc978"/>
+          <stop offset="1" stop-color="#ff9c70"/>
+        </linearGradient>
+      </defs>
+      <circle cx="42" cy="45" r="5" fill="#a6ded8"/>
+      <circle cx="55" cy="28" r="3" fill="#b9e7df"/>
+      <circle cx="195" cy="40" r="4" fill="#a6ded8"/>
+      <circle cx="207" cy="55" r="2.5" fill="#b9e7df"/>
+      <ellipse cx="119" cy="96" rx="66" ry="46" fill="url(#fish-body)"/>
+      <path d="M55 96 21 65q-9 31 0 62z" fill="url(#fish-fin)"/>
+      <path d="M111 58q14-27 37-24-5 23-24 36z" fill="#56b8b1"/>
+      <path d="M111 134q14 27 37 24-5-23-24-36z" fill="#56b8b1"/>
+      <path d="M106 89q16-18 35 0-18 12-35 0z" fill="rgba(255,255,255,.35)"/>
+      <circle cx="157" cy="83" r="5.5" fill="#153b46"/>
+      <circle cx="159" cy="81" r="1.7" fill="#fff"/>
+      <path d="M174 105q-8 8-17 2" fill="none" stroke="#176c77" stroke-linecap="round" stroke-width="3"/>
+      <path d="M111 97q-14 20-1 38 14-18 1-38z" fill="url(#fish-fin)" opacity=".9"/>
+      <path d="M76 143q43 20 86 0" fill="none" stroke="#c5ebe2" stroke-linecap="round" stroke-width="4" opacity=".7"/>
+    </svg>
+
+    <h1>Meet your new<br>favorite OS.</h1>
+    <p class="intro">A fresh start is just one click away. Download FishOS Welcome Setup and let’s get you going.</p>
+
+    <a class="download" href="FishOS%20Welcome%20Setup.exe" download="FishOS Welcome Setup.exe">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 16v4h14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Download FishOS
+    </a>
+    <p class="file-note">FishOS Welcome Setup.exe</p>
+
+    <div class="divider"></div>
+    <div class="footer">Made for a smoother, happier desktop.</div>
+  </main>
+</body>
+</html>
